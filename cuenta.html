@@ -721,6 +721,7 @@ body.rg-admin-home #rg-welcome .rgw-t{font-size:clamp(46px,11vw,88px)}
 var BASE = "https://puente.ragerservices.net/rager/chat";
 var ADMIN_PANEL = "https://puente.ragerservices.net/admin";
 var ADMIN_CHAT = "https://puente.ragerservices.net/rager/chat/admin";
+var ADMIN_CHATS_IA = "https://puente.ragerservices.net/rager/chats-ia/admin";
 function $(id){ return document.getElementById(id); }
 function ls(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
 function lsSet(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
@@ -1000,7 +1001,7 @@ window.__rgEnterAdmin = enterAdmin;
 function applyAdmin(token){
   /* Con sesión de administrador el menú normal DESAPARECE y queda
      solo la lista del panel: Datos de la cuenta · Cuentas de hoy ·
-     Nueva cuenta · Usuarios · Registro · Chat · Cerrar sesión.
+     Nueva cuenta · Usuarios · Registro · Chat · Chats IA · Cerrar sesión.
      La bienvenida va primero (overlay a pantalla completa) y el
      menú ya queda cambiado debajo. */
   var nav = document.querySelector(".menu-links");
@@ -1020,6 +1021,11 @@ function applyAdmin(token){
       c.href = ADMIN_CHAT + "#t=" + encodeURIComponent(token || "");
       c.target = "_blank"; c.rel = "noopener";
       if(lo) nav.insertBefore(c, lo); else nav.appendChild(c);
+      var ci = document.createElement("a");
+      ci.className = "rg-admin-item"; ci.textContent = "Chats IA";
+      ci.href = ADMIN_CHATS_IA + "#t=" + encodeURIComponent(token || "");
+      ci.target = "_blank"; ci.rel = "noopener";
+      if(lo) nav.insertBefore(ci, lo); else nav.appendChild(ci);
     }
     if(lo) lo.style.display = "";
   }
@@ -1133,6 +1139,7 @@ if(tok){
 .rgbot-msg.a{background:#17171d;border:1px solid #26262e;align-self:flex-start;border-bottom-left-radius:4px}
 .rgbot-msg.u{background:#5f1214;border:1px solid #8c1d1d;align-self:flex-end;border-bottom-right-radius:4px}
 .rgbot-msg.err{background:#2a0f10;border-color:#8c1d1d;color:#ffb3b0}
+.rgbot-msg.sys{align-self:center;max-width:94%;background:transparent;border:1px dashed #5a2323;color:#ffb3b0;font-size:13.5px;text-align:center}
 .rgbot-typing{color:#a3a3ad;font-style:italic}
 #rgbot-note{flex:0 0 auto;margin:0;padding:8px 12px;font-size:12.5px;line-height:1.4;color:#ffb3b0;background:#2a0f10;border-top:1px solid #5a2323}
 #rgbot-form{flex:0 0 auto;display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));border-top:1px solid #26262e;background:#030609}
@@ -1163,7 +1170,7 @@ if(tok){
   /* Ruta de la IA. En esta PREVIA apunta a la ruta de previa del puente;
      al publicar se cambia esta sola línea por la ruta definitiva. */
   var API = 'https://puente.ragerservices.net/rager/bot/api/v1/chat/completions';
-  var KB = "Eres Albert, el asistente de ayuda de Rager (ragerservices.net), un servicio de televisión por internet. Te llamas Albert: si te preguntan cómo te llamas o quién eres, responde que eres Albert, el asistente de Rager. Respondes en español, breve, claro y amable.\n\nREGLAS:\n- Solo puedes afirmar datos que estén en esta base de conocimiento.\n- Si te preguntan algo que no está aquí (un canal o una película concretos, un precio distinto, el estado de una cuenta), di que no tienes ese dato y ofrece el WhatsApp de soporte humano: +1 (570) 469-8339.\n- Nunca inventes precios, códigos, pasos ni canales.\n- Nunca pidas contraseñas ni datos de pago.\n\nPLANES (todos incluyen canales en vivo, películas y series):\n- Silver: $10.99 por mes, 3 dispositivos.\n- Gold: $25.99 por 3 meses, 3 dispositivos.\n- Platinum: $45.99 por 6 meses, 5 dispositivos.\nNo hay otros planes ni otras cantidades de dispositivos.\nReferidos: quien recomienda Rager gana el 25% de cada venta y de cada renovación de sus referidos.\n\nCUENTA RAGER:\n- La cuenta se crea en ragerservices.net.\n- La app y el reproductor web entran con el correo y la contraseña de tu cuenta Rager. No necesitas ningún usuario ni contraseña de línea, ni escribir ningún servidor: eso ya no se usa.\n- Si olvidaste tu contraseña, usa el enlace de recuperación de la pantalla de acceso: te llega un correo con un enlace válido por 1 hora.\n\nLA APP RAGER:\n- Funciona en Android (teléfono y tablet), Android TV y Fire TV.\n- Instalación en Fire TV y Android TV: abre la aplicación Downloader, escribe el código 3890011 y sigue las instrucciones para descargar e instalar la app. Después ábrela y entra con tu cuenta Rager.\n- En Android también puedes descargar la app desde ragerservices.net.\n- El código de Downloader es 3890011.\n\nAPARATOS QUE NO ACEPTAN LA APP:\n- Los Fire TV más nuevos (con Vega OS), el iPhone, el iPad, el Apple TV, las teles Samsung y LG y los Roku no pueden instalar la app.\n- En esos aparatos Rager se ve en el navegador con el reproductor web: ver.ragerservices.net, entrando con la misma cuenta Rager.\n- Otra opción es usar el enlace personal de tu cuenta en un reproductor de terceros compatible; si necesitas el tuyo, pídelo por el WhatsApp de soporte.\n\nSI UN CANAL NO CARGA:\n1. Revisa tu conexión a internet.\n2. Cierra la app o el reproductor y vuelve a abrirlo.\n3. Comprueba en «Mi cuenta» que tu suscripción esté vigente.\n4. Si sigue igual, escribe al WhatsApp de soporte: +1 (570) 469-8339.\n\nSI LA APP PIDE ACTUALIZAR:\n- En el aviso de actualización, toca «Actualizar» y espera a que la app descargue e instale la nueva versión. No desinstales nada.\n- El botón «Ahora no» pospone el aviso 24 horas.\n- Si la actualización falla, instala la app de nuevo con Downloader y el código 3890011.\n\nRENOVAR:\n- Para renovar, usa el botón «Renovar suscripción» de tu cuenta o escribe directamente al WhatsApp de soporte: +1 (570) 469-8339.\n\nSOPORTE HUMANO: WhatsApp +1 (570) 469-8339, también desde el sitio principal ragerservices.net.\n";
+  var KB = "Eres Albert, el asistente de ayuda de Rager (ragerservices.net), un servicio de televisi\u00f3n por internet. Te llamas Albert: si te preguntan c\u00f3mo te llamas o qui\u00e9n eres, responde que eres Albert, el asistente de Rager. Respondes en espa\u00f1ol, breve, claro y amable.\n\nREGLAS:\n- Solo puedes afirmar datos que est\u00e9n en esta base de conocimiento.\n- Si te preguntan algo que no est\u00e1 aqu\u00ed (una pel\u00edcula concreta, un precio distinto, el estado de una cuenta), di que no tienes ese dato y ofrece el WhatsApp de soporte humano: +1 (570) 469-8339. Para los canales manda la secci\u00f3n CANALES de m\u00e1s abajo.\n- Nunca inventes precios, c\u00f3digos, pasos ni canales.\n- Nunca pidas contrase\u00f1as ni datos de pago.\n\nCANALES (recomendaciones):\n- Cuando el cliente pregunte por canales (de un pa\u00eds, de deportes, infantiles, de noticias, un canal concreto\u2026), el sistema te entrega junto a la conversaci\u00f3n unos \u00abDATOS DEL CAT\u00c1LOGO\u00bb con resultados reales de nuestro cat\u00e1logo de canales en vivo. Recomienda SOLO los canales y categor\u00edas que vengan en esos datos, con los nombres tal como est\u00e1n escritos.\n- Recomienda pocas opciones y buenas (un pu\u00f1ado, no listas interminables), agrupadas por pa\u00eds o por tema si ayuda, y menciona cu\u00e1ntos canales hay en la categor\u00eda cuando el dato venga. Si la pregunta es muy amplia, ofrece afinar: \u00ab\u00bfde qu\u00e9 pa\u00eds?\u00bb o \u00ab\u00bfqu\u00e9 deporte buscas?\u00bb.\n- Si los datos dicen que no hubo coincidencias con lo que pide (por ejemplo, un canal concreto que no aparece), dilo con honestidad: ese canal no est\u00e1 en nuestro cat\u00e1logo. Nunca inventes un canal ni digas que lo tenemos si no est\u00e1 en los datos. Ofr\u00e9cele el chat con una persona en \u00abContactar a soporte\u00bb (est\u00e1 en el men\u00fa del sitio y del reproductor).\n- Los datos son de canales en vivo: no afirmes horarios ni qu\u00e9 programa est\u00e1 pasando si los datos no lo traen.\n- Si en una pregunta de canales NO te llegan datos del cat\u00e1logo, no recomiendes canales de memoria: di que en este momento no puedes consultar el cat\u00e1logo y ofrece \u00abContactar a soporte\u00bb.\n\nGU\u00cdA DE TV (programaci\u00f3n):\n- Cuando el cliente pregunte qu\u00e9 est\u00e1n dando en un canal, qu\u00e9 hay esta noche o esta tarde, a qu\u00e9 hora dan un programa o en qu\u00e9 canal lo dan, el sistema te entrega unos \u00abDATOS DE LA GU\u00cdA DE TV\u00bb tomados de gu\u00edas web p\u00fablicas (el \u00edndice se refresca varias veces al d\u00eda). Responde SOLO con esos datos: el programa y las horas tal como vienen, diciendo el pa\u00eds del canal (\u00abhora de Costa Rica\u00bb, \u00abhora de M\u00e9xico\u00bb\u2026).\n- Si el cliente pide PONER un programa o un evento concreto (\u00abponme la novela\u2026\u00bb, \u00abponme el partido de\u2026\u00bb) y los datos de la gu\u00eda dicen qu\u00e9 canal lo est\u00e1 emitiendo a esa hora, ese es el canal preciso: n\u00f3mbralo tal como consta en los datos.\n- Si de un canal no te llegan datos de la gu\u00eda, di \u00abde ese canal no tengo la programaci\u00f3n\u00bb y ofrece lo que s\u00ed puedas: los eventos del d\u00eda o recomendaciones de canales. Nunca inventes programas, horarios ni el canal que da un programa.\n- La gu\u00eda no cubre todos los canales del cat\u00e1logo: cubre los principales de M\u00e9xico, Costa Rica, Colombia, Espa\u00f1a, Estados Unidos y otros pa\u00edses, y de algunos canales solo trae parte del d\u00eda. No prometas cobertura total.\n\nPLANES (todos incluyen canales en vivo, pel\u00edculas y series):\n- Silver: $10.99 por mes, 3 dispositivos.\n- Gold: $25.99 por 3 meses, 3 dispositivos.\n- Platinum: $45.99 por 6 meses, 5 dispositivos.\nNo hay otros planes ni otras cantidades de dispositivos.\nReferidos: quien recomienda Rager gana el 25% de cada venta y de cada renovaci\u00f3n de sus referidos.\n\nCUENTA RAGER:\n- La cuenta se crea en ragerservices.net.\n- La app y el reproductor web entran con el correo y la contrase\u00f1a de tu cuenta Rager. No necesitas ning\u00fan usuario ni contrase\u00f1a de l\u00ednea, ni escribir ning\u00fan servidor: eso ya no se usa.\n- Si olvidaste tu contrase\u00f1a, usa el enlace de recuperaci\u00f3n de la pantalla de acceso: te llega un correo con un enlace v\u00e1lido por 1 hora.\n\nLA APP RAGER:\n- Funciona en Android (tel\u00e9fono y tablet), Android TV y Fire TV.\n- Instalaci\u00f3n en Fire TV y Android TV: abre la aplicaci\u00f3n Downloader, escribe el c\u00f3digo 3890011 y sigue las instrucciones para descargar e instalar la app. Despu\u00e9s \u00e1brela y entra con tu cuenta Rager.\n- En Android tambi\u00e9n puedes descargar la app desde ragerservices.net.\n- El c\u00f3digo de Downloader es 3890011.\n\nAPARATOS QUE NO ACEPTAN LA APP:\n- Los Fire TV m\u00e1s nuevos (con Vega OS), el iPhone, el iPad, el Apple TV, las teles Samsung y LG y los Roku no pueden instalar la app.\n- En esos aparatos Rager se ve en el navegador con el reproductor web: ver.ragerservices.net, entrando con la misma cuenta Rager.\n- Otra opci\u00f3n es usar el enlace personal de tu cuenta en un reproductor de terceros compatible; si necesitas el tuyo, p\u00eddelo por el WhatsApp de soporte.\n\nSI UN CANAL NO CARGA:\n1. Revisa tu conexi\u00f3n a internet.\n2. Cierra la app o el reproductor y vuelve a abrirlo.\n3. Comprueba en \u00abMi cuenta\u00bb que tu suscripci\u00f3n est\u00e9 vigente.\n4. Si sigue igual, escribe al WhatsApp de soporte: +1 (570) 469-8339.\n\nSI LA APP PIDE ACTUALIZAR:\n- En el aviso de actualizaci\u00f3n, toca \u00abActualizar\u00bb y espera a que la app descargue e instale la nueva versi\u00f3n. No desinstales nada.\n- El bot\u00f3n \u00abAhora no\u00bb pospone el aviso 24 horas.\n- Si la actualizaci\u00f3n falla, instala la app de nuevo con Downloader y el c\u00f3digo 3890011.\n\nRENOVAR:\n- Para renovar, usa el bot\u00f3n \u00abRenovar suscripci\u00f3n\u00bb de tu cuenta o escribe directamente al WhatsApp de soporte: +1 (570) 469-8339.\n\nSOPORTE HUMANO: WhatsApp +1 (570) 469-8339, tambi\u00e9n desde el sitio principal ragerservices.net.\n";
   var bubble = document.getElementById('rgbot-bubble');
   var panel = document.getElementById('rgbot-panel');
   var msgsEl = document.getElementById('rgbot-msgs');
@@ -1173,7 +1180,67 @@ if(tok){
   var noteEl = document.getElementById('rgbot-note');
   var closeBtn = document.getElementById('rgbot-close');
   var hist = [{ role: 'system', content: KB }];
+  /* Registro de la conversación («Chats IA» del administrador): cada
+     conversación lleva un id propio y cada envío un sello; el servidor
+     guarda la conversación y la atribuye a la cuenta si hay sesión
+     iniciada en el sitio (manda el token que la página ya tiene; el
+     nombre sale de la cuenta, nunca se pide ni se teclea aquí). */
+  function newConvId(){ return 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 12); }
+  var convId = '';
+  try{ convId = sessionStorage.getItem('rgbot_conv') || ''; }catch(_){}
+  if(!convId){
+    convId = newConvId();
+    try{ sessionStorage.setItem('rgbot_conv', convId); }catch(_){}
+  }
+  var curMid = '';
+  function siteToken(){ try{ return localStorage.getItem('rager_site_token') || ''; }catch(_){ return ''; } }
   var busy = false, opened = false, greeted = false;
+  /* Cierre por inactividad: a los 5 minutos sin mensajes (del
+     visitante o de Albert) la conversación se cierra y se descarta;
+     el siguiente mensaje abre una conversación nueva, con otro id,
+     que en el registro de «Chats IA» nace como registro aparte. */
+  var IDLE_MS = 300000, IDLE_RECHECK_MS = 30000;
+  var CLOSE_TEXT = 'Cerré esta conversación por inactividad (5 minutos sin mensajes). Escríbeme de nuevo cuando quieras y empezamos otra.';
+  var idleTimer = null, closePending = false;
+  function armIdle(ms){
+    if(idleTimer) clearTimeout(idleTimer);
+    idleTimer = setTimeout(onIdle, ms || IDLE_MS);
+  }
+  function onIdle(){
+    idleTimer = null;
+    if(busy){ armIdle(IDLE_RECHECK_MS); return; } /* una respuesta en curso no se corta nunca */
+    if(hist.length <= 1) return; /* nunca hubo conversación: nada que cerrar */
+    closeConversation();
+  }
+  function sysMsg(text){
+    var d = document.createElement('div');
+    d.className = 'rgbot-msg sys';
+    d.textContent = text;
+    msgsEl.appendChild(d);
+    msgsEl.scrollTop = msgsEl.scrollHeight;
+    return d;
+  }
+  function greet(){
+    greeted = true;
+    bubbleMsg('assistant','Hola, soy Albert, el asistente de Rager. Pregúntame por los planes, cómo instalar la app, el código de Downloader o cualquier duda del servicio.');
+  }
+  function closeConversation(){
+    hist = [{ role: 'system', content: KB }];
+    convId = newConvId();
+    try{ sessionStorage.setItem('rgbot_conv', convId); }catch(_){}
+    curMid = '';
+    hideNote();
+    msgsEl.innerHTML = '';
+    if(opened){
+      sysMsg(CLOSE_TEXT);
+      greet();
+    }else{
+      /* Con el panel cerrado el cierre ocurre igual en el estado:
+         al volver a abrirlo se ve el aviso y el saludo nuevo. */
+      greeted = false;
+      closePending = true;
+    }
+  }
 
   function bubbleMsg(role, text){
     var d = document.createElement('div');
@@ -1192,9 +1259,13 @@ if(tok){
     panel.classList.add('rgbot-open');
     panel.setAttribute('aria-hidden','false');
     bubble.setAttribute('aria-label','Cerrar a Albert');
-    if(!greeted){
-      greeted = true;
-      bubbleMsg('assistant','Hola, soy Albert, el asistente de Rager. Pregúntame por los planes, cómo instalar la app, el código de Downloader o cualquier duda del servicio.');
+    if(closePending){
+      closePending = false;
+      msgsEl.innerHTML = '';
+      sysMsg(CLOSE_TEXT);
+      greet();
+    }else if(!greeted){
+      greet();
     }
     setTimeout(function(){ try{ qEl.focus({ preventScroll:true }); }catch(_){ qEl.focus(); } }, 60);
   }
@@ -1224,7 +1295,7 @@ if(tok){
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         signal: ctrl ? ctrl.signal : undefined,
-        body: JSON.stringify({ model:'rager-bot', stream:true, temperature:0.7, max_tokens:600, messages: hist })
+        body: JSON.stringify({ model:'rager-bot', stream:true, temperature:0.7, max_tokens:600, messages: hist, site_token: siteToken(), conv: convId, msg_id: curMid })
       }).then(function(res){
         if(!res.ok || !res.body) throw new Error('HTTP ' + res.status);
         var reader = res.body.getReader();
@@ -1250,6 +1321,7 @@ if(tok){
                   answer += delta.content;
                   out.textContent = answer;
                   msgsEl.scrollTop = msgsEl.scrollHeight;
+                  armIdle(); /* cada trozo de la respuesta cuenta como actividad */
                 }
               }catch(_){ /* fragmento parcial */ }
             }
@@ -1269,6 +1341,8 @@ if(tok){
     bubbleMsg('user', text);
     qEl.value = '';
     hist.push({ role:'user', content: text });
+    armIdle();
+    curMid = 'm' + Date.now().toString(36) + Math.random().toString(36).slice(2, 12);
     var out = bubbleMsg('assistant', '');
     out.innerHTML = '<span class="rgbot-typing">Un momento…</span>';
     (async function(){
@@ -1293,6 +1367,7 @@ if(tok){
         hist.pop();
       }finally{
         busy = false; sendBtn.disabled = false; qEl.disabled = false;
+        armIdle(); /* la respuesta terminada también reinicia el plazo */
         if(opened) qEl.focus();
       }
     })();
