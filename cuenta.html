@@ -624,17 +624,7 @@ var PAISES = [["Afganistán","93"],["Albania","355"],["Alemania","49"],["Andorra
 })();
 </script>
 
-<script>
-/* Menu solo con sesion iniciada: sin sesion, el boton de menu no abre el panel (igual que la puerta del inicio). */
-document.addEventListener('click', function(e){
-  var vl = document.getElementById('view-logged');
-  var logged = vl && !vl.classList.contains('hidden');
-  var tok = null; try{ tok = localStorage.getItem('rager_site_token'); }catch(err){}
-  if(e.target && e.target.closest && e.target.closest('#menuOpen') && !(logged && tok)){
-    e.preventDefault(); e.stopPropagation();
-  }
-}, true);
-</script>
+
 <!-- ===== RAGER CHAT + ADMIN (PREVIEW) ===== -->
 <style>
 .rg-chat-open{cursor:pointer}
