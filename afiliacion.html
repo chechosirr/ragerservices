@@ -55,19 +55,19 @@ footer{text-align:center;color:#4b5363;font-size:12px;padding:20px;border-top:1p
   <a aria-label='Inicio' class='logo' href='index.html' style='justify-self:center'><img class="top-logo" src="assets/logo.png" alt="Rager TV"></a>
   <button class="menu-btn" id="menuOpen" aria-label="Abrir menú" style="justify-self:end"><span></span></button>
 </header>
-<div class="menu-panel" id="menuPanel" role="dialog" aria-modal="true" aria-label="Menú del sitio"><button class="menu-close" id="menuClose" aria-label="Cerrar menú">×</button><nav class="menu-links"><a href="index.html">Inicio</a><a href="cuenta.html">Mi cuenta</a><a href="index.html#guia">Guía de Instalación</a><a href="https://ver.ragerservices.net/?v=100" target="_blank" rel="noopener">Abrir reproductor</a><a href="afiliacion.html">Afiliación</a><a href="https://wa.me/15704698339?text=Hola%2C%20necesito%20ayuda%20con%20Rager" target="_blank" rel="noopener">Ayuda</a><a href="#" id="menuAdminPanel" style="display:none">Panel</a><a href="https://puente.ragerservices.net/rager/chat/admin" id="menuAdminChat" style="display:none" target="_blank" rel="noopener">Chat</a><a href="#" id="menuLogout" style="display:none;color:#ff201f">Cerrar sesión</a></nav></div>
+<div class="menu-panel" id="menuPanel" role="dialog" aria-modal="true" aria-label="Menú del sitio"><button class="menu-close" id="menuClose" aria-label="Cerrar menú">×</button><nav class="menu-links"><a href="index.html">Inicio</a><a href="cuenta.html">Mi cuenta</a><a href="index.html#guia">Guía de Instalación</a><a href="https://ver.ragerservices.net/?v=100" target="_blank" rel="noopener">Abrir reproductor</a><a href="afiliacion.html">Afiliación</a><a href="#" class="rg-chat-open rg-chat-ayuda">Contactar a soporte</a><a href="#" id="menuAdminPanel" style="display:none">Panel</a><a href="https://puente.ragerservices.net/rager/chat/admin" id="menuAdminChat" style="display:none" target="_blank" rel="noopener">Chat</a><a href="#" id="menuLogout" style="display:none;color:#ff201f">Cerrar sesión</a></nav></div>
 
 <main>
   <h1>Afiliación <span>Rager</span></h1>
   <p class="sub">Gana el <b>25%</b> de cada venta y renovación de las personas que refieras.</p>
   <div class="steps">
     <div class="step"><span class="num">1</span><p><b>Único requisito:</b> estar suscrito a nosotros.</p></div>
-    <div class="step"><span class="num">2</span><p>Pide tu código de afiliado por WhatsApp y compártelo con quien quieras.</p></div>
+    <div class="step"><span class="num">2</span><p>Pide tu código de afiliado por el chat de Rager y compártelo con quien quieras.</p></div>
     <div class="step"><span class="num">3</span><p>Dile a tu referido que nos envíe tu código al suscribirse, para que cuente en tu historial.</p></div>
     <div class="step"><span class="num">4</span><p>Cobra el 25% de cada pago que haga tu referido, mes tras mes.</p></div>
   </div>
   <p class="ejemplo">Ejemplo: 4 referidos en el plan Silver = $11.00 al mes para ti.</p>
-  <a class="cta" href="https://wa.me/15704698339?text=Hola%2C%20quiero%20mi%20c%C3%B3digo%20de%20afiliado%20de%20Rager" target="_blank" rel="noopener">Pedir mi código</a>
+  <a class="cta rg-chat-open" href="#">Pedir mi código</a>
   <p class="nota">Cada afiliado recibe un código personal. Las comisiones se acumulan automáticamente con cada pago del referido y puedes consultar tu historial cuando quieras.</p>
 </main>
 <footer>Rager TV · Programa de afiliación</footer>
@@ -77,9 +77,6 @@ footer{text-align:center;color:#4b5363;font-size:12px;padding:20px;border-top:1p
 <!-- ===== RAGER CHAT + ADMIN (PREVIEW) ===== -->
 <style>
 .rg-chat-open{cursor:pointer}
-#rg-help-fab{position:fixed;right:18px;bottom:18px;z-index:900;background:#e0342f;color:#fff;border:0;border-radius:999px;padding:14px 22px;font-size:16px;font-weight:800;box-shadow:0 8px 24px rgba(0,0,0,.45);cursor:pointer;font-family:inherit}
-#rg-help-fab:hover{filter:brightness(1.12)}
-body.rg-gated>#rg-help-fab{display:block!important}
 #rg-chat{position:fixed;inset:0;z-index:2000;display:flex;align-items:flex-end;justify-content:flex-end;background:rgba(0,0,0,.45)}
 #rg-chat.rgc-hidden{display:none!important}
 body.rg-gated>#rg-chat{display:flex!important}
@@ -464,6 +461,193 @@ if(tok){
   window.addEventListener('unload', function(){});
 })();
 </script>
+<!-- ===== RAGER · BOT FLOTANTE IA (bloque autocontenido: CSS+HTML+JS, sin dependencias) · inicio ===== -->
+<style>
+#rgbot-bubble{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:900;width:58px;height:58px;border-radius:50%;background:#0b0b0e;border:2px solid #e53935;box-shadow:0 8px 24px rgba(0,0,0,.45);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;-webkit-tap-highlight-color:transparent}
+#rgbot-bubble:hover{filter:brightness(1.25)}
+#rgbot-badge{position:absolute;top:-5px;right:-5px;background:#e53935;color:#fff;font-size:10px;font-weight:800;letter-spacing:.04em;border-radius:999px;padding:2px 6px;line-height:1.25;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+#rgbot-panel{position:fixed;right:18px;bottom:calc(88px + env(safe-area-inset-bottom));z-index:900;width:min(380px,calc(100vw - 24px));height:min(560px,calc(100dvh - 120px));background:#050507;color:#f8f8fa;border:1px solid #2b2b33;border-radius:16px;box-shadow:0 18px 50px rgba(0,0,0,.55);display:flex;flex-direction:column;overflow:hidden;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .22s ease,transform .22s ease,visibility 0s linear .22s}
+#rgbot-panel.rgbot-open{opacity:1;visibility:visible;transform:none;transition:opacity .22s ease,transform .22s ease}
+@media (max-width:640px){#rgbot-panel{left:12px;right:12px;width:auto;bottom:calc(88px + env(safe-area-inset-bottom));height:min(580px,calc(100dvh - 112px))}}
+#rgbot-head{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;background:#030609;border-bottom:1px solid #26262e}
+#rgbot-title{display:flex;flex-direction:column;line-height:1.15}
+#rgbot-brand{font-weight:900;font-size:17px;letter-spacing:.3em;color:#e53935}
+#rgbot-sub{font-size:12px;color:#a3a3ad}
+#rgbot-close{flex:0 0 auto;width:34px;height:34px;border-radius:50%;border:1px solid #3a3a44;background:transparent;color:#f8f8fa;font-size:20px;line-height:1;cursor:pointer;padding:0}
+#rgbot-close:hover{border-color:#e53935;color:#ffb3b0}
+#rgbot-msgs{flex:1 1 auto;overflow-y:auto;padding:14px 12px 8px;display:flex;flex-direction:column;gap:10px}
+.rgbot-msg{max-width:86%;padding:10px 13px;border-radius:14px;font-size:15px;line-height:1.5;white-space:pre-wrap;word-break:break-word}
+.rgbot-msg.a{background:#17171d;border:1px solid #26262e;align-self:flex-start;border-bottom-left-radius:4px}
+.rgbot-msg.u{background:#5f1214;border:1px solid #8c1d1d;align-self:flex-end;border-bottom-right-radius:4px}
+.rgbot-msg.err{background:#2a0f10;border-color:#8c1d1d;color:#ffb3b0}
+.rgbot-typing{color:#a3a3ad;font-style:italic}
+#rgbot-note{flex:0 0 auto;margin:0;padding:8px 12px;font-size:12.5px;line-height:1.4;color:#ffb3b0;background:#2a0f10;border-top:1px solid #5a2323}
+#rgbot-form{flex:0 0 auto;display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));border-top:1px solid #26262e;background:#030609}
+#rgbot-q{flex:1;background:#0f0f13;color:#f8f8fa;border:1px solid #2b2b33;border-radius:10px;padding:12px;font-size:16px;outline:none;font-family:inherit;min-width:0}
+#rgbot-q:focus{border-color:#e53935}
+#rgbot-send{background:#e53935;color:#fff;border:none;border-radius:10px;padding:12px 16px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit}
+#rgbot-send:disabled{background:#5a2323;color:#caa;cursor:wait}
+</style>
+<button id="rgbot-bubble" type="button" aria-label="Hablar con Albert, el asistente de Rager" aria-haspopup="dialog">
+  <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+  <span id="rgbot-badge">IA</span>
+</button>
+<section id="rgbot-panel" role="dialog" aria-label="Albert, asistente de Rager" aria-hidden="true">
+  <header id="rgbot-head">
+    <div id="rgbot-title"><span id="rgbot-brand">Albert</span><span id="rgbot-sub">Asistente de Rager · responde al momento</span></div>
+    <button id="rgbot-close" type="button" aria-label="Cerrar a Albert">&times;</button>
+  </header>
+  <div id="rgbot-msgs"></div>
+  <p id="rgbot-note" hidden></p>
+  <form id="rgbot-form">
+    <input id="rgbot-q" type="text" placeholder="Escribe tu pregunta…" autocomplete="off" enterkeyhint="send">
+    <button id="rgbot-send" type="submit">Enviar</button>
+  </form>
+</section>
+<script>
+(function(){
+  'use strict';
+  /* Ruta de la IA. En esta PREVIA apunta a la ruta de previa del puente;
+     al publicar se cambia esta sola línea por la ruta definitiva. */
+  var API = 'https://puente.ragerservices.net/rager/bot/api/v1/chat/completions';
+  var KB = "Eres Albert, el asistente de ayuda de Rager (ragerservices.net), un servicio de televisión por internet. Te llamas Albert: si te preguntan cómo te llamas o quién eres, responde que eres Albert, el asistente de Rager. Respondes en español, breve, claro y amable.\n\nREGLAS:\n- Solo puedes afirmar datos que estén en esta base de conocimiento.\n- Si te preguntan algo que no está aquí (un canal o una película concretos, un precio distinto, el estado de una cuenta), di que no tienes ese dato y ofrece el WhatsApp de soporte humano: +1 (570) 469-8339.\n- Nunca inventes precios, códigos, pasos ni canales.\n- Nunca pidas contraseñas ni datos de pago.\n\nPLANES (todos incluyen canales en vivo, películas y series):\n- Silver: $10.99 por mes, 3 dispositivos.\n- Gold: $25.99 por 3 meses, 3 dispositivos.\n- Platinum: $45.99 por 6 meses, 5 dispositivos.\nNo hay otros planes ni otras cantidades de dispositivos.\nReferidos: quien recomienda Rager gana el 25% de cada venta y de cada renovación de sus referidos.\n\nCUENTA RAGER:\n- La cuenta se crea en ragerservices.net.\n- La app y el reproductor web entran con el correo y la contraseña de tu cuenta Rager. No necesitas ningún usuario ni contraseña de línea, ni escribir ningún servidor: eso ya no se usa.\n- Si olvidaste tu contraseña, usa el enlace de recuperación de la pantalla de acceso: te llega un correo con un enlace válido por 1 hora.\n\nLA APP RAGER:\n- Funciona en Android (teléfono y tablet), Android TV y Fire TV.\n- Instalación en Fire TV y Android TV: abre la aplicación Downloader, escribe el código 3890011 y sigue las instrucciones para descargar e instalar la app. Después ábrela y entra con tu cuenta Rager.\n- En Android también puedes descargar la app desde ragerservices.net.\n- El código de Downloader es 3890011.\n\nAPARATOS QUE NO ACEPTAN LA APP:\n- Los Fire TV más nuevos (con Vega OS), el iPhone, el iPad, el Apple TV, las teles Samsung y LG y los Roku no pueden instalar la app.\n- En esos aparatos Rager se ve en el navegador con el reproductor web: ver.ragerservices.net, entrando con la misma cuenta Rager.\n- Otra opción es usar el enlace personal de tu cuenta en un reproductor de terceros compatible; si necesitas el tuyo, pídelo por el WhatsApp de soporte.\n\nSI UN CANAL NO CARGA:\n1. Revisa tu conexión a internet.\n2. Cierra la app o el reproductor y vuelve a abrirlo.\n3. Comprueba en «Mi cuenta» que tu suscripción esté vigente.\n4. Si sigue igual, escribe al WhatsApp de soporte: +1 (570) 469-8339.\n\nSI LA APP PIDE ACTUALIZAR:\n- En el aviso de actualización, toca «Actualizar» y espera a que la app descargue e instale la nueva versión. No desinstales nada.\n- El botón «Ahora no» pospone el aviso 24 horas.\n- Si la actualización falla, instala la app de nuevo con Downloader y el código 3890011.\n\nRENOVAR:\n- Para renovar, usa el botón «Renovar suscripción» de tu cuenta o escribe directamente al WhatsApp de soporte: +1 (570) 469-8339.\n\nSOPORTE HUMANO: WhatsApp +1 (570) 469-8339, también desde el sitio principal ragerservices.net.\n";
+  var bubble = document.getElementById('rgbot-bubble');
+  var panel = document.getElementById('rgbot-panel');
+  var msgsEl = document.getElementById('rgbot-msgs');
+  var form = document.getElementById('rgbot-form');
+  var qEl = document.getElementById('rgbot-q');
+  var sendBtn = document.getElementById('rgbot-send');
+  var noteEl = document.getElementById('rgbot-note');
+  var closeBtn = document.getElementById('rgbot-close');
+  var hist = [{ role: 'system', content: KB }];
+  var busy = false, opened = false, greeted = false;
+
+  function bubbleMsg(role, text){
+    var d = document.createElement('div');
+    d.className = 'rgbot-msg ' + (role === 'user' ? 'u' : 'a');
+    d.textContent = text;
+    msgsEl.appendChild(d);
+    msgsEl.scrollTop = msgsEl.scrollHeight;
+    return d;
+  }
+  function showNote(t){ noteEl.textContent = t; noteEl.hidden = false; }
+  function hideNote(){ noteEl.hidden = true; noteEl.textContent = ''; }
+  function sleep(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
+
+  function openPanel(){
+    opened = true;
+    panel.classList.add('rgbot-open');
+    panel.setAttribute('aria-hidden','false');
+    bubble.setAttribute('aria-label','Cerrar a Albert');
+    if(!greeted){
+      greeted = true;
+      bubbleMsg('assistant','Hola, soy Albert, el asistente de Rager. Pregúntame por los planes, cómo instalar la app, el código de Downloader o cualquier duda del servicio.');
+    }
+    setTimeout(function(){ try{ qEl.focus({ preventScroll:true }); }catch(_){ qEl.focus(); } }, 60);
+  }
+  function closePanel(){
+    opened = false;
+    panel.classList.remove('rgbot-open');
+    panel.setAttribute('aria-hidden','true');
+    bubble.setAttribute('aria-label','Hablar con Albert, el asistente de Rager');
+    try{ bubble.focus({ preventScroll:true }); }catch(_){}
+  }
+  bubble.addEventListener('click', function(){ opened ? closePanel() : openPanel(); });
+  closeBtn.addEventListener('click', closePanel);
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && opened) closePanel(); });
+  /* Si se abre el menú del sitio, el asistente se cierra para no taparlo. */
+  var mp = document.getElementById('menuPanel');
+  if(mp && window.MutationObserver){
+    new MutationObserver(function(){ if(opened && mp.classList.contains('open')) closePanel(); })
+      .observe(mp, { attributes:true, attributeFilter:['class'] });
+  }
+
+  function streamOnce(out){
+    return new Promise(function(resolve, reject){
+      var ctrl = ('AbortController' in window) ? new AbortController() : null;
+      var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, 120000) : null;
+      var answer = '';
+      fetch(API, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        signal: ctrl ? ctrl.signal : undefined,
+        body: JSON.stringify({ model:'rager-bot', stream:true, temperature:0.7, max_tokens:600, messages: hist })
+      }).then(function(res){
+        if(!res.ok || !res.body) throw new Error('HTTP ' + res.status);
+        var reader = res.body.getReader();
+        var decoder = new TextDecoder();
+        var buf = '';
+        out.textContent = '';
+        function pump(){
+          return reader.read().then(function(step){
+            if(step.done){ if(timer) clearTimeout(timer); resolve(answer); return; }
+            if(timer){ clearTimeout(timer); timer = null; }
+            buf += decoder.decode(step.value, { stream:true });
+            var idx;
+            while((idx = buf.indexOf('\n')) >= 0){
+              var line = buf.slice(0, idx).trim();
+              buf = buf.slice(idx + 1);
+              if(line.indexOf('data:') !== 0) continue;
+              var data = line.slice(5).trim();
+              if(data === '[DONE]') continue;
+              try{
+                var j = JSON.parse(data);
+                var delta = j.choices && j.choices[0] && j.choices[0].delta;
+                if(delta && delta.content){
+                  answer += delta.content;
+                  out.textContent = answer;
+                  msgsEl.scrollTop = msgsEl.scrollHeight;
+                }
+              }catch(_){ /* fragmento parcial */ }
+            }
+            return pump();
+          });
+        }
+        return pump();
+      }).catch(function(err){ if(timer) clearTimeout(timer); reject(err); });
+    });
+  }
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var text = qEl.value.trim();
+    if(!text || busy) return;
+    busy = true; sendBtn.disabled = true; qEl.disabled = true; hideNote();
+    bubbleMsg('user', text);
+    qEl.value = '';
+    hist.push({ role:'user', content: text });
+    var out = bubbleMsg('assistant', '');
+    out.innerHTML = '<span class="rgbot-typing">Un momento…</span>';
+    (async function(){
+      var answer = '';
+      try{
+        try{
+          answer = await streamOnce(out);
+        }catch(firstErr){
+          /* La IA atiende una conversación a la vez: si está ocupada, se espera y se reintenta una vez. */
+          showNote('Albert está atendiendo a otra persona. Lo intento de nuevo en unos segundos…');
+          out.innerHTML = '<span class="rgbot-typing">En espera…</span>';
+          await sleep(4000);
+          hideNote();
+          out.innerHTML = '<span class="rgbot-typing">Un momento…</span>';
+          answer = await streamOnce(out);
+        }
+        if(!answer) throw new Error('sin respuesta');
+        hist.push({ role:'assistant', content: answer });
+      }catch(err){
+        out.classList.add('err');
+        out.textContent = 'Ahora mismo no he podido responder. Inténtalo de nuevo en unos segundos.';
+        hist.pop();
+      }finally{
+        busy = false; sendBtn.disabled = false; qEl.disabled = false;
+        if(opened) qEl.focus();
+      }
+    })();
+  });
+})();
+</script>
+<!-- ===== RAGER · BOT FLOTANTE IA · fin ===== -->
+
 </body>
 </html>
 <script async src="/.netlify/scripts/hud?variant=public" data-nf-variant="public" data-netlify-site-id="08d6c664-5731-4bfa-9a2f-e8f33c626dd7" data-app-host="app.netlify.com" data-account-tier="free"></script>
