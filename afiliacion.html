@@ -30,6 +30,34 @@ h1 span{color:#ff201f}
 .nota{color:#6b7280;font-size:13px;line-height:1.6}
 footer{text-align:center;color:#4b5363;font-size:12px;padding:20px;border-top:1px solid #191d26}
 
+/* Vista del cliente CON sesión (Código de Afiliación): la misma
+   vista aprobada de «Mi cuenta» del reproductor — código, saldo,
+   desglose y tablas — con los colores de esta página. Sin sesión
+   no se usa nada de esto: se ve el contenido público de siempre. */
+#aff-cliente{text-align:left}
+.aff-lab{color:#9aa3b2;font-size:13px;display:block}
+.aff-code-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:6px}
+.aff-code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:24px;font-weight:800;letter-spacing:.06em;color:#fff}
+.aff-copy-btn{background:transparent;border:1px solid #2b303c;color:#f8f8fa;border-radius:10px;padding:11px 16px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;flex:none}
+.aff-copy-btn:hover{border-color:#ff201f}
+.aff-note{color:#9aa3b2;font-size:13.5px;line-height:1.5;margin-top:10px}
+.aff-saldo{font-size:32px;font-weight:900;margin:2px 0;color:#fff}
+.aff-opciones{display:grid;gap:10px;margin-top:14px}
+.aff-op{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#0b0f16;border:1px solid #191d26;border-radius:12px;color:#f8f8fa;padding:15px 16px;font-size:15.5px;font-weight:700;cursor:pointer;font-family:inherit;text-align:left;width:100%}
+.aff-op:hover{border-color:#ff201f}
+.aff-volver{background:transparent;border:1px solid #2b303c;color:#f8f8fa;border-radius:9px;padding:8px 12px;font-size:13.5px;font-weight:600;cursor:pointer;font-family:inherit;margin-bottom:6px}
+.aff-nav{display:flex;align-items:center;gap:10px;margin:10px 0}
+.aff-nav button{background:transparent;border:1px solid #2b303c;color:#f8f8fa;border-radius:9px;width:36px;height:36px;font-size:17px;cursor:pointer;flex:none}
+.aff-nav select{background:#0b0f16;border:1px solid #2b303c;color:#f8f8fa;border-radius:9px;padding:9px 10px;font-size:14.5px;font-family:inherit}
+.aff-scroll{overflow-x:auto}
+table.aff-t{width:100%;border-collapse:collapse;font-size:14px;min-width:480px}
+table.aff-t th,table.aff-t td{text-align:left;padding:9px 8px;border-bottom:1px solid #191d26;vertical-align:top}
+table.aff-t th{color:#9aa3b2;font-weight:600;font-size:12.5px;text-transform:uppercase;letter-spacing:.04em}
+table.aff-t tr.aff-pago-row td{color:#ff8a80;font-weight:700;background:rgba(224,52,43,.10)}
+table.aff-t tr.aff-total td{font-weight:800}
+table.aff-t tr.aff-row{cursor:pointer}
+.aff-h3{font-size:16.5px;font-weight:800;margin:14px 0 4px}
+
 .menu-btn{width:58px;height:58px;padding:0;border:0;background:transparent;color:#fff;display:grid;place-content:center;gap:7px;cursor:pointer}
 .menu-btn:before,.menu-btn:after,.menu-btn span{content:"";display:block;width:32px;height:2px;background:currentColor}
 .menu-panel{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;background:rgba(2,4,7,.98);padding:30px}
@@ -58,6 +86,7 @@ footer{text-align:center;color:#4b5363;font-size:12px;padding:20px;border-top:1p
 <div class="menu-panel" id="menuPanel" role="dialog" aria-modal="true" aria-label="Menú del sitio"><button class="menu-close" id="menuClose" aria-label="Cerrar menú">×</button><nav class="menu-links"><a href="index.html">Inicio</a><a href="cuenta.html">Mi cuenta</a><a href="index.html#guia">Guía de Instalación</a><a href="https://ver.ragerservices.net/?v=100" target="_blank" rel="noopener">Abrir reproductor</a><a href="afiliacion.html">Afiliación</a><a href="#" class="rg-chat-open rg-chat-ayuda">Contactar a soporte</a><a href="#" id="menuAdminPanel" style="display:none">Panel</a><a href="https://puente.ragerservices.net/rager/chat/admin" id="menuAdminChat" style="display:none" target="_blank" rel="noopener">Chat</a><a href="#" id="menuLogout" style="display:none;color:#ff201f">Cerrar sesión</a></nav></div>
 
 <main>
+  <div id="aff-publico">
   <h1>Afiliación <span>Rager</span></h1>
   <p class="sub">Gana el <b>25%</b> de cada venta y renovación de las personas que refieras.</p>
   <div class="steps">
@@ -69,6 +98,22 @@ footer{text-align:center;color:#4b5363;font-size:12px;padding:20px;border-top:1p
   <p class="ejemplo">Ejemplo: 4 referidos en el plan Silver = $11.00 al mes para ti.</p>
   <a class="cta rg-chat-open" href="#">Pedir mi código</a>
   <p class="nota">Cada afiliado recibe un código personal. Las comisiones se acumulan automáticamente con cada pago del referido y puedes consultar tu historial cuando quieras.</p>
+  </div>
+  <div id="aff-cliente" hidden>
+    <h1>Mi <span>afiliación</span></h1>
+    <div class="aff-code-row">
+      <div><span class="aff-lab">Tu Código de Afiliación</span><div class="aff-code" id="aff-code">—</div></div>
+      <button id="aff-copy" class="aff-copy-btn" type="button">Copiar código</button>
+    </div>
+    <p class="aff-note">Compártelo: cuando alguien se suscriba por tu recomendación y Sergio registre la venta en tu código, ganas el <b>25%</b> del plan.</p>
+    <div style="margin-top:14px"><span class="aff-lab">Tu saldo actual</span><div class="aff-saldo" id="aff-saldo">$0.00</div></div>
+    <div id="aff-desglose"></div>
+    <div id="aff-botones" class="aff-opciones">
+      <button id="aff-btn-mes" class="aff-op" type="button"><span>Mis ventas mes a mes</span><span>›</span></button>
+      <button id="aff-btn-anio" class="aff-op" type="button"><span>Mis ventas año a año</span><span>›</span></button>
+    </div>
+    <div id="aff-finanzas"></div>
+  </div>
 </main>
 <footer>Rager TV · Programa de afiliación</footer>
 <script>(function(){var panel=document.getElementById('menuPanel'),open=document.getElementById('menuOpen'),close=document.getElementById('menuClose');function setMenu(show){panel.classList.toggle('open',show);document.body.style.overflow=show?'hidden':'';if(show)close.focus()}open.addEventListener('click',function(){setMenu(true)});close.addEventListener('click',function(){setMenu(false)});document.addEventListener('keydown',function(e){if(e.key==='Escape')setMenu(false)});panel.addEventListener('click',function(e){if(e.target===panel||e.target.tagName==='A')setMenu(false)})})();</script>
@@ -459,6 +504,192 @@ if(tok){
     if(!document.hidden && born !== null && born !== '' && cur() === '') location.reload();
   });
   window.addEventListener('unload', function(){});
+})();
+</script>
+<script>
+/* ===== Afiliación del cliente (2026-12-01) =====
+   SIN sesión: la página se queda con el contenido público de
+   siempre, sin tocar nada. CON sesión de una cuenta: se oculta
+   lo público y se muestra la vista del cliente —la misma ya
+   aprobada de «Mi cuenta» del reproductor—: su Código de
+   Afiliación con botón «Copiar código», su saldo actual, el
+   desglose una por una de sus ventas no pagadas y los botones
+   «Mis ventas mes a mes» / «Mis ventas año a año» (sin tabla
+   hasta elegir; al elegir, la tabla ocupa su propio espacio
+   sin botones, con «‹ Volver a los botones»; en año a año,
+   tocar un mes abre la tabla de ese mes sola con «‹ Volver
+   al año»; los pagos salen como fila roja solo en mes a mes).
+   Datos del puente: GET /cuentas/afiliacion con el token del
+   sitio (rager_site_token), la auth de siempre. */
+(function(){
+  "use strict";
+  var SERVER = "https://puente.ragerservices.net";
+  function $(id){ return document.getElementById(id); }
+  var AFFC = { data: null, vista: null, y: 0, m: 0, ya: 0, my: 0, mm: 0 };
+  var AFFC_MESES = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
+  var AFFC_DIAS = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
+  function affcMoney(c){ return "$" + (Number(c || 0) / 100).toFixed(2); }
+  function affcFecha(y, m, d){ return d + " de " + AFFC_MESES[m].toLowerCase() + " de " + y; }
+  function affcFechaLarga(y, m, d){ return AFFC_DIAS[new Date(y, m, d).getDay()] + ", " + affcFecha(y, m, d); }
+  function affcEsc(s){ return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+  function affcRegsMes(a, y, m){
+    var regs = [];
+    (a.ventas || []).forEach(function(v){ if(v.y === y && v.m === m) regs.push({ tipo: "venta", d: v.d, seq: v.seq, plan: v.plan, precioCents: v.precioCents, gananciaCents: v.gananciaCents }); });
+    (a.pagos || []).forEach(function(p){ if(p.y === y && p.m === m) regs.push({ tipo: "pago", d: p.d, seq: p.seq, montoCents: p.montoCents }); });
+    regs.sort(function(x, z){ return (x.d - z.d) || (x.seq - z.seq); });
+    return regs;
+  }
+  function affcRender(){
+    var a = AFFC.data; if(!a) return;
+    $("aff-code").textContent = a.affCode || "—";
+    $("aff-saldo").textContent = affcMoney(a.saldoCents);
+    var des = $("aff-desglose"), fin = $("aff-finanzas"), btns = $("aff-botones");
+    if(!AFFC.vista){
+      btns.style.display = "";
+      des.style.display = "";
+      des.innerHTML = affcDesgloseHTML(a);
+      fin.innerHTML = "";
+    } else {
+      btns.style.display = "none";
+      des.style.display = "none";
+      fin.innerHTML = affcFinanzasHTML(a);
+    }
+  }
+  function affcDesgloseHTML(a){
+    var pend = a.pendientes || [];
+    if(!pend.length) return '<p class="aff-note">Sin ventas por pagar: tu saldo está en $0.00.</p>';
+    var h = '<p class="aff-note">Tu saldo sale del 25% de estas ventas que aún no te han pagado:</p>';
+    h += '<div class="aff-scroll"><table class="aff-t"><thead><tr><th>Fecha</th><th>Plan</th><th>Precio</th><th>Tu ganancia (25%)</th></tr></thead><tbody>';
+    pend.forEach(function(v){
+      h += "<tr><td>" + affcFecha(v.y, v.m, v.d) + "</td><td>" + affcEsc(v.plan) + "</td><td>" + affcMoney(v.precioCents) + "</td><td>" + affcMoney(v.gananciaCents) + "</td></tr>";
+    });
+    h += '<tr class="aff-total"><td colspan="3">Total = tu saldo actual</td><td>' + affcMoney(a.saldoCents) + "</td></tr></tbody></table></div>";
+    return h;
+  }
+  function affcTablaMesHTML(a, y, m){
+    var regs = affcRegsMes(a, y, m);
+    var h = '<div class="aff-scroll"><table class="aff-t"><thead><tr><th>Fecha</th><th>Plan</th><th>Precio</th><th>Tu ganancia (25%)</th></tr></thead><tbody>';
+    if(!regs.length) h += '<tr><td colspan="4" style="color:#9aa3b2;">Sin ventas en este mes.</td></tr>';
+    var tp = 0, tg = 0;
+    regs.forEach(function(r){
+      if(r.tipo === "pago"){
+        h += '<tr class="aff-pago-row"><td>' + affcFechaLarga(y, m, r.d) + "</td><td>Pago recibido</td><td>—</td><td>−" + affcMoney(r.montoCents) + "</td></tr>";
+      } else {
+        tp += r.precioCents; tg += r.gananciaCents;
+        h += "<tr><td>" + affcFechaLarga(y, m, r.d) + "</td><td>" + affcEsc(r.plan) + "</td><td>" + affcMoney(r.precioCents) + "</td><td>" + affcMoney(r.gananciaCents) + "</td></tr>";
+      }
+    });
+    if(regs.length) h += '<tr class="aff-total"><td colspan="2">Total del mes</td><td>' + affcMoney(tp) + "</td><td>" + affcMoney(tg) + "</td></tr>";
+    h += "</tbody></table></div>";
+    return h;
+  }
+  function affcMesNavHTML(){
+    var ahora = new Date().getFullYear();
+    var opts = "";
+    for(var yy = ahora - 1; yy <= ahora + 1; yy++){
+      for(var mm = 0; mm < 12; mm++){
+        opts += '<option value="' + yy + "-" + mm + '"' + (yy === AFFC.y && mm === AFFC.m ? " selected" : "") + ">" + AFFC_MESES[mm] + " " + yy + "</option>";
+      }
+    }
+    return '<div class="aff-nav"><button type="button" data-affc="mes-move" data-arg="-1">‹</button><select id="affc-mes-sel">' + opts + '</select><button type="button" data-affc="mes-move" data-arg="1">›</button></div>';
+  }
+  function affcAnioHTML(a){
+    var ya = AFFC.ya;
+    var h = '<div class="aff-nav"><button type="button" data-affc="anio-move" data-arg="-1">‹</button><b>' + ya + '</b><button type="button" data-affc="anio-move" data-arg="1">›</button></div>';
+    h += '<div class="aff-scroll"><table class="aff-t"><thead><tr><th>Mes</th><th>Ventas</th><th>Total vendido</th><th>Tu ganancia (25%)</th><th></th></tr></thead><tbody>';
+    var nv = 0, tv = 0, tg = 0;
+    for(var m = 0; m < 12; m++){
+      var regs = (a.ventas || []).filter(function(v){ return v.y === ya && v.m === m; });
+      var pv = regs.reduce(function(s, v){ return s + v.precioCents; }, 0);
+      var gv = regs.reduce(function(s, v){ return s + v.gananciaCents; }, 0);
+      nv += regs.length; tv += pv; tg += gv;
+      h += '<tr class="aff-row" data-affc="abrir-mes" data-arg="' + m + '"><td>' + AFFC_MESES[m] + "</td><td>" + regs.length + "</td><td>" + affcMoney(pv) + "</td><td>" + affcMoney(gv) + "</td><td>›</td></tr>";
+    }
+    h += '<tr class="aff-total"><td>Total ' + ya + "</td><td>" + nv + "</td><td>" + affcMoney(tv) + "</td><td>" + affcMoney(tg) + "</td><td></td></tr>";
+    h += "</tbody></table></div>";
+    h += '<p class="aff-note">Toca un mes para abrir la tabla de ese mes.</p>';
+    return h;
+  }
+  function affcFinanzasHTML(a){
+    if(AFFC.vista === "mes"){
+      return '<button type="button" class="aff-volver" data-affc="volver">‹ Volver a los botones</button>' +
+        '<div class="aff-h3">Mis ventas mes a mes</div>' + affcMesNavHTML() + affcTablaMesHTML(a, AFFC.y, AFFC.m);
+    }
+    if(AFFC.vista === "anio"){
+      return '<button type="button" class="aff-volver" data-affc="volver">‹ Volver a los botones</button>' +
+        '<div class="aff-h3">Mis ventas año a año</div>' + affcAnioHTML(a);
+    }
+    // mes-solo: el mes abierto desde el año, en su propio espacio.
+    return '<button type="button" class="aff-volver" data-affc="volver-anio">‹ Volver al año</button>' +
+      '<div class="aff-h3">Mis ventas de ' + AFFC_MESES[AFFC.mm] + " de " + AFFC.my + "</div>" +
+      '<div class="aff-nav"><button type="button" data-affc="solo-move" data-arg="-1">‹</button><b>' + AFFC_MESES[AFFC.mm] + " " + AFFC.my + '</b><button type="button" data-affc="solo-move" data-arg="1">›</button></div>' +
+      affcTablaMesHTML(a, AFFC.my, AFFC.mm);
+  }
+  function affcMoverMes(d){
+    AFFC.m += d;
+    if(AFFC.m < 0){ AFFC.m = 11; AFFC.y--; }
+    if(AFFC.m > 11){ AFFC.m = 0; AFFC.y++; }
+  }
+  function affcMoverSolo(d){
+    AFFC.mm += d;
+    if(AFFC.mm < 0){ AFFC.mm = 11; AFFC.my--; }
+    if(AFFC.mm > 11){ AFFC.mm = 0; AFFC.my++; }
+  }
+  $("aff-btn-mes").addEventListener("click", function(){ AFFC.vista = "mes"; affcRender(); });
+  $("aff-btn-anio").addEventListener("click", function(){ AFFC.vista = "anio"; affcRender(); });
+  $("aff-copy").addEventListener("click", function(){
+    var code = (AFFC.data && AFFC.data.affCode) || "";
+    if(!code) return;
+    var btn = this;
+    function ok(){ btn.textContent = "¡Copiado!"; setTimeout(function(){ btn.textContent = "Copiar código"; }, 1600); }
+    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(code).then(ok, ok); }
+    else {
+      var ta = document.createElement("textarea");
+      ta.value = code; document.body.appendChild(ta); ta.select();
+      try{ document.execCommand("copy"); }catch(e){}
+      ta.remove(); ok();
+    }
+  });
+  $("aff-finanzas").addEventListener("click", function(ev){
+    var t = ev.target;
+    while(t && t !== this && !(t.getAttribute && t.getAttribute("data-affc"))) t = t.parentNode;
+    if(!t || t === this) return;
+    var act = t.getAttribute("data-affc"), arg = parseInt(t.getAttribute("data-arg") || "0", 10);
+    if(act === "volver"){ AFFC.vista = null; affcRender(); }
+    else if(act === "volver-anio"){ AFFC.vista = "anio"; affcRender(); }
+    else if(act === "mes-move"){ affcMoverMes(arg); affcRender(); }
+    else if(act === "solo-move"){ affcMoverSolo(arg); affcRender(); }
+    else if(act === "anio-move"){ AFFC.ya += arg; affcRender(); }
+    else if(act === "abrir-mes"){ AFFC.my = AFFC.ya; AFFC.mm = arg; AFFC.vista = "mes-solo"; affcRender(); }
+  });
+  $("aff-finanzas").addEventListener("change", function(ev){
+    if(ev.target && ev.target.id === "affc-mes-sel"){
+      var partes = String(ev.target.value).split("-");
+      AFFC.y = parseInt(partes[0], 10); AFFC.m = parseInt(partes[1], 10);
+      affcRender();
+    }
+  });
+  /* Arranque: sin token no se pide nada y la página queda tal
+     cual (contenido público). Con token se pide la afiliación;
+     solo si la cuenta tiene código se cambia a su vista. */
+  var t = "";
+  try{ t = localStorage.getItem("rager_site_token") || ""; }catch(e){}
+  if(!t) return;
+  fetch(SERVER + "/cuentas/afiliacion", { headers: { "Authorization": "Bearer " + t } })
+    .then(function(r){
+      if(r.status === 401){ try{ localStorage.removeItem("rager_site_token"); }catch(e){} return null; }
+      return r.ok ? r.json() : null;
+    })
+    .then(function(j){
+      if(!j || !j.affCode) return;
+      AFFC.data = j;
+      var hoy = new Date();
+      AFFC.y = hoy.getFullYear(); AFFC.m = hoy.getMonth(); AFFC.ya = hoy.getFullYear();
+      $("aff-publico").hidden = true;
+      $("aff-cliente").hidden = false;
+      affcRender();
+    })
+    .catch(function(){});
 })();
 </script>
 <!-- ===== RAGER · BOT FLOTANTE IA (bloque autocontenido: CSS+HTML+JS, sin dependencias) · inicio ===== -->
